@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hexjen Conceptions — Agence Digitale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #0a0a0a;
+    --muted: #6b6b6b;
+    --border: #e8e8e8;
+    --surface: #f9f9f9;
+    --accent: #0a0a0a;
+    --orange: #f05a00;
+  }
+
+  [data-lang="en"] .fr { display: none !important; }
+  [data-lang="fr"] .en { display: none !important; }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 64px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+
+  .lang-toggle {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-btn {
+    padding: 5px 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .lang-btn.active { background: var(--orange); color: #fff; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 140px 64px 80px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    margin-bottom: 48px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 420px;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    padding: 14px 32px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-dark { background: var(--orange); color: #fff; }
+  .btn-dark:hover { background: #c44a00; }
+  .btn-light { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-light:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* ── METRICS ── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .metric {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+  }
+  .metric:last-child { border-right: none; }
+  .metric-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 8px;
+    color: var(--orange);
+  }
+  .metric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ── SECTION BASE ── */
+  .section { padding: 120px 64px; }
+  .section-border { border-bottom: 1px solid var(--border); }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 80px;
+    gap: 40px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .section-title em { font-style: italic; color: var(--orange); }
+  .section-subtitle {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 340px;
+    font-weight: 300;
+    padding-top: 48px;
+  }
+
+  /* ── SERVICES ── */
+  .services-list { display: flex; flex-direction: column; }
+
+  .service-item {
+    border-left: 3px solid transparent;
+    padding-left: 20px;
+    transition: border-color 0.2s;
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr auto;
+    align-items: start;
+    gap: 40px;
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .service-item:first-child { border-top: 1px solid var(--border); }
+  .service-item:hover { border-left-color: var(--orange); }
+
+  .service-index {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    padding-top: 4px;
+  }
+  .service-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    transition: color 0.2s;
+  }
+  .service-item:hover .service-name { color: var(--orange); }
+  .service-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .service-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: rgba(240,90,0,0.07);
+    padding: 4px 10px;
+    font-weight: 400;
+    white-space: nowrap;
+    border: 1px solid rgba(240,90,0,0.15);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-section { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .project-card {
+    background: var(--bg);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .project-img-wrap {
+    overflow: hidden;
+    height: 280px;
+  }
+  .project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: filter 0.5s, transform 0.5s;
+  }
+  .project-card:hover .project-img {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+  }
+
+  .project-body { padding: 32px 36px 36px; }
+
+  .project-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .project-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    line-height: 1.1;
+    transition: color 0.3s;
+  }
+  .project-card:hover .project-name { color: var(--orange); }
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.87rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: gap 0.2s, color 0.2s;
+  }
+  .project-link:hover { gap: 16px; color: var(--orange); }
+
+  /* ── PROCESS ── */
+  .process-section { background: var(--surface); }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+  .process-step {
+    background: var(--surface);
+    padding: 48px 36px;
+    border-top: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .process-step:hover { border-top-color: var(--orange); }
+  .step-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 3rem;
+    color: rgba(240,90,0,0.25);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .step-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    transition: color 0.2s;
+  }
+  .process-step:hover .step-title { color: var(--orange); }
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .contact-info-title em { font-style: italic; color: var(--orange); }
+
+  .contact-p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--orange); color: var(--orange); }
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .contact-link-val { font-size: 0.9rem; font-weight: 400; }
+
+  /* ── FORM ── */
+  .form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .form-input, .form-select, .form-textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    appearance: none;
+    border-radius: 0;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--orange); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+  .form-select option { background: #fff; }
+
+  .form-submit {
+    padding: 16px 32px;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+    min-width: 220px;
+  }
+  .form-submit:hover { background: #c44a00; }
+  .form-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .form-success {
+    display: none;
+    padding: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 36px 64px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--orange); }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── MOBILE ── */
+  .nav-mobile-btn {
+    display: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.75rem;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .nav-mobile-btn { display: block; }
+    .hero { padding: 120px 24px 60px; }
+    .hero h1 { font-size: clamp(2.8rem, 10vw, 5rem); }
+    .hero-bottom { flex-direction: column; align-items: flex-start; }
+    .section { padding: 80px 24px; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .metric { border-bottom: 1px solid var(--border); }
+    .section-header { flex-direction: column; gap: 16px; }
+    .section-subtitle { padding-top: 0; }
+    .service-item { grid-template-columns: 40px 1fr; gap: 20px; }
+    .service-tags { display: none; }
+    .service-desc { grid-column: 2; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; gap: 16px; }
+  }
+</style>
+</head>
+<body data-lang="fr">
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span style="color:var(--orange)">Hexjen</span> Conceptions</a>
+  <ul class="nav-links">
+    <li><a href="#services" class="fr">Services</a><a href="#services" class="en">Services</a></li>
+    <li><a href="#projects" class="fr">Projets</a><a href="#projects" class="en">Projects</a></li>
+    <li><a href="#process" class="fr">Processus</a><a href="#process" class="en">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </li>
+  </ul>
+  <button class="nav-mobile-btn" onclick="toggleMobileNav()">Menu</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow fr">Agence digitale — Casablanca, Maroc</p>
+  <p class="hero-eyebrow en">Digital agency — Casablanca, Morocco</p>
+  <h1 class="fr">Votre présence<br>digitale,<br><em>repensée.</em></h1>
+  <h1 class="en">Your digital<br>presence,<br><em>reimagined.</em></h1>
+  <div class="hero-bottom">
+    <p class="hero-desc fr">Sites web professionnels, marketing digital et automatisation intelligente — pour les entreprises qui veulent croître durablement.</p>
+    <p class="hero-desc en">Professional websites, digital marketing and intelligent automation — for businesses that want sustainable growth.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-dark fr">Démarrer un projet</a>
+      <a href="#contact" class="btn btn-dark en">Start a project</a>
+      <a href="#projects" class="btn btn-light fr">Nos réalisations</a>
+      <a href="#projects" class="btn btn-light en">Our work</a>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics">
+  <div class="metric">
+    <div class="metric-num">4+</div>
+    <div class="metric-label fr">Projets livrés</div>
+    <div class="metric-label en">Projects delivered</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">2</div>
+    <div class="metric-label fr">Marchés — Maroc & Gabon</div>
+    <div class="metric-label en">Markets — Morocco & Gabon</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">3</div>
+    <div class="metric-label fr">Expertises</div>
+    <div class="metric-label en">Expertises</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">100%</div>
+    <div class="metric-label fr">Sur mesure</div>
+    <div class="metric-label en">Custom built</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section section-border" id="services">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-num fr">01 — Services</p>
+      <p class="section-num en">01 — Services</p>
+      <h2 class="section-title fr">Ce que nous<br><em>faisons</em></h2>
+      <h2 class="section-title en">What we<br><em>do</em></h2>
+    </div>
+    <p class="section-subtitle fr">Trois expertises complémentaires pour construire votre présence digitale et automatiser votre croissance.</p>
+    <p class="section-subtitle en">Three complementary expertises to build your digital presence and automate your growth.</p>
+  </div>
+
+  <div class="services-list">
+    <div class="service-item reveal">
+      <span class="service-index">01</span>
+      <div>
+        <h3 class="service-name fr">Sites Web Professionnels</h3>
+        <h3 class="service-name en">Professional Websites</h3>
+      </div>
+      <p class="service-desc fr">Sites vitrines, landing pages, e-commerce et portails sur mesure. Design soigné, rapide, optimisé mobile et pensé pour convertir vos visiteurs en clients.</p>
+      <p class="service-desc en">Showcase sites, landing pages, e-commerce and custom portals. Careful design, fast, mobile-optimized and built to convert visitors into clients.</p>
+      <div class="service-tags">
+        <span class="tag">Site vitrine</span>
+        <span class="tag">E-commerce</span>
+        <span class="tag">SEO</span>
+      </div>
+    </div>
+    <div class="service-item reveal reveal-delay-1">
+      <span class="service-index">02</span>
+      <div>
+        <h3 class="service-name fr">Marketing Digital</h3>
+        <h3 class="service-name en">Digital Marketing</h3>
+      </div>
+      <p class="service-desc fr">Stratégie de contenu, gestion des réseaux sociaux, campagnes publicitaires Meta & Google, identité visuelle. Votre marque, visible au bon endroit au bon moment.</p>
+      <p class="service-desc en">Content strategy, social media management, Meta & Google ad campaigns, visual identity. Your brand, visible at the right place at the right time.</p>
+      <div class="service-tags">
+        <span class="tag">Meta & Google Ads</span>
+        <span class="tag">Réseaux sociaux</span>
+        <span class="tag">Branding</span>
+      </div>
+    </div>
+    <div class="service-item reveal reveal-delay-2">
+      <span class="service-index">03</span>
+      <div>
+        <h3 class="service-name fr">Automatisation & Agents IA</h3>
+        <h3 class="service-name en">Automation & AI Agents</h3>
+      </div>
+      <p class="service-desc fr">Agents IA WhatsApp, workflows automatisés, CRM intelligent et intégrations sur mesure. Vos systèmes travaillent pour vous 24h/24, 7j/7.</p>
+      <p class="service-desc en">WhatsApp AI agents, automated workflows, intelligent CRM and custom integrations. Your systems work for you 24/7.</p>
+      <div class="service-tags">
+        <span class="tag">Agent WhatsApp</span>
+        <span class="tag">Workflows</span>
+        <span class="tag">CRM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section section-border projects-section" id="projects">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-num fr">02 — Réalisations</p>
+      <p class="section-num en">02 — Portfolio</p>
+      <h2 class="section-title fr">Projets<br><em>construits</em></h2>
+      <h2 class="section-title en">Projects<br><em>built</em></h2>
+    </div>
+    <p class="section-subtitle fr">Des produits réels, livrés pour des marchés réels. Chaque projet est unique, chaque solution sur mesure.</p>
+    <p class="section-subtitle en">Real products, delivered for real markets. Every project is unique, every solution custom.</p>
+  </div>
+
+  <div class="projects-grid">
+    <!-- WennaShop -->
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-img"
+          src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&auto=format&fit=crop&q=80"
+          alt="WennaShop" loading="lazy">
+      </div>
+      <div class="project-body">
+        <p class="project-cat fr">Marketplace · E-commerce</p>
+        <p class="project-cat en">Marketplace · E-commerce</p>
+        <h3 class="project-name">WennaShop</h3>
+        <p class="project-desc fr">Marketplace inter-africaine connectant vendeurs et acheteurs entre le Gabon et le Maroc. Système multi-vendeur, paiements intégrés, dashboard vendeur complet.</p>
+        <p class="project-desc en">Inter-African marketplace connecting sellers and buyers between Gabon and Morocco. Multi-vendor system, integrated payments, full vendor dashboard.</p>
+        <a href="https://wennashop.netlify.app" target="_blank" class="project-link">
+          <span class="fr">Voir le projet</span><span class="en">View project</span> →
+        </a>
+      </div>
+    </div>
+
+    <!-- Fixi -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-img-wrap">
+        <img class="project-img"
+          src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=700&auto=format&fit=crop&q=80"
+          alt="Fixi" loading="lazy">
+      </div>
+      <div class="project-body">
+        <p class="project-cat fr">Application Mobile · On-demand</p>
+        <p class="project-cat en">Mobile App · On-demand</p>
+        <h3 class="project-name">Fixi</h3>
+        <p class="project-desc fr">Application de réparation mobile à domicile. Géolocalisation des techniciens, réservation en temps réel, suivi de mission — React Native / Expo.</p>
+        <p class="project-desc en">On-demand mobile repair app. Technician geolocation, real-time booking, mission tracking — React Native / Expo.</p>
+        <a href="#" class="project-link">
+          <span class="fr">En développement</span><span class="en">In development</span> →
+        </a>
+      </div>
+    </div>
+
+    <!-- Les Saveurs Africaines -->
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-img"
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&auto=format&fit=crop&q=80"
+          alt="Les Saveurs Africaines" loading="lazy">
+      </div>
+      <div class="project-body">
+        <p class="project-cat fr">Site Vitrine · Restaurant</p>
+        <p class="project-cat en">Showcase Site · Restaurant</p>
+        <h3 class="project-name">Les Saveurs Africaines</h3>
+        <p class="project-desc fr">Site restaurant avec menu interactif, réservation en ligne et système de commandes. Stack React/Vite + Supabase, déployé sur Netlify.</p>
+        <p class="project-desc en">Restaurant website with interactive menu, online booking and order system. React/Vite + Supabase stack, deployed on Netlify.</p>
+        <a href="#" target="_blank" class="project-link">
+          <span class="fr">Voir le projet</span><span class="en">View project</span> →
+        </a>
+      </div>
+    </div>
+
+    <!-- Ya Kota -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-img-wrap">
+        <img class="project-img"
+          src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&auto=format&fit=crop&q=80"
+          alt="Ya Kota" loading="lazy">
+      </div>
+      <div class="project-body">
+        <p class="project-cat fr">Application Web</p>
+        <p class="project-cat en">Web Application</p>
+        <h3 class="project-name">Ya Kota</h3>
+        <p class="project-desc fr">Application web moderne déployée sur Vercel. Interface pensée pour le marché africain, expérience utilisateur fluide et intuitive.</p>
+        <p class="project-desc en">Modern web application deployed on Vercel. Interface designed for the African market, smooth and intuitive user experience.</p>
+        <a href="#" target="_blank" class="project-link">
+          <span class="fr">Voir le projet</span><span class="en">View project</span> →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-border process-section" id="process">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-num fr">03 — Processus</p>
+      <p class="section-num en">03 — Process</p>
+      <h2 class="section-title fr">De l'idée<br><em>à la livraison</em></h2>
+      <h2 class="section-title en">From idea<br><em>to delivery</em></h2>
+    </div>
+    <p class="section-subtitle fr">Un processus clair et transparent. Vous savez à chaque étape où en est votre projet.</p>
+    <p class="section-subtitle en">A clear and transparent process. You know at every step where your project stands.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <h3 class="step-title fr">Découverte</h3>
+      <h3 class="step-title en">Discovery</h3>
+      <p class="step-desc fr">Analyse de vos besoins, de votre marché et de vos objectifs. On définit ensemble le périmètre exact du projet.</p>
+      <p class="step-desc en">Analysis of your needs, market and goals. We define the exact project scope together.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <h3 class="step-title fr">Design & Stratégie</h3>
+      <h3 class="step-title en">Design & Strategy</h3>
+      <p class="step-desc fr">Maquettes, architecture technique, plan d'action. Vous validez avant qu'on commence à développer.</p>
+      <p class="step-desc en">Mockups, technical architecture, action plan. You approve before we start developing.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <h3 class="step-title fr">Développement</h3>
+      <h3 class="step-title en">Development</h3>
+      <p class="step-desc fr">Exécution rapide et structurée. Accès en temps réel à l'avancement, retours intégrés en continu.</p>
+      <p class="step-desc en">Fast and structured execution. Real-time access to progress, continuous feedback integration.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <h3 class="step-title fr">Livraison & Suivi</h3>
+      <h3 class="step-title en">Delivery & Support</h3>
+      <p class="step-desc fr">Mise en ligne, formation et accompagnement post-lancement. Votre succès est notre priorité.</p>
+      <p class="step-desc en">Launch, training and post-launch support. Your success is our priority.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="section-num fr">04 — Contact</p>
+      <p class="section-num en">04 — Contact</p>
+      <h2 class="contact-info-title fr">Parlons de<br>votre <em>projet.</em></h2>
+      <h2 class="contact-info-title en">Let's talk about<br>your <em>project.</em></h2>
+      <p class="contact-p fr">Décrivez-nous votre besoin — nous vous répondons sous 24h avec une proposition concrète.</p>
+      <p class="contact-p en">Describe your need — we'll get back to you within 24h with a concrete proposal.</p>
+      <div class="contact-links">
+        <a href="mailto:bandomapoathy@gmail.com" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-val">bandomapoathy@gmail.com</span>
+        </a>
+        <a href="https://wa.me/212766237011" target="_blank" class="contact-link">
+          <span class="contact-link-label">WhatsApp</span>
+          <span class="contact-link-val">+212 766 237 011</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <form class="form" id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label fr">Nom complet</label>
+            <label class="form-label en">Full name</label>
+            <input type="text" class="form-input" id="fname" required placeholder="Votre nom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp / Email</label>
+            <input type="text" class="form-input" id="fcontact" required placeholder="+212...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label fr">Service souhaité</label>
+          <label class="form-label en">Desired service</label>
+          <select class="form-select" id="fservice" required>
+            <option value="" disabled selected>—</option>
+            <option value="Site web professionnel">Site web professionnel / Professional website</option>
+            <option value="Marketing digital">Marketing digital</option>
+            <option value="Automatisation & IA">Automatisation & Agents IA / Automation & AI</option>
+            <option value="Pack complet">Pack complet / Full package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label fr">Description du projet</label>
+          <label class="form-label en">Project description</label>
+          <textarea class="form-textarea" id="fdesc" required placeholder="Décrivez votre projet, vos objectifs, votre délai estimé..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="submitBtn">
+          <span class="fr">Envoyer via WhatsApp</span>
+          <span class="en">Send via WhatsApp</span>
+        </button>
+        <div class="form-success" id="formSuccess">
+          <span class="fr">Message envoyé — nous revenons vers vous dans les 24h.</span>
+          <span class="en">Message sent — we'll get back to you within 24h.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span style="color:var(--orange)">Hexjen</span> Conceptions</div>
+  <div class="footer-copy">© 2026 · Casablanca, Maroc</div>
+  <ul class="footer-links">
+    <li><a href="#services" class="fr">Services</a><a href="#services" class="en">Services</a></li>
+    <li><a href="#projects" class="fr">Projets</a><a href="#projects" class="en">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // LANG
+  function setLang(lang) {
+    document.body.setAttribute('data-lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  }
+
+  // REVEAL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FORM → WHATSAPP
+  function submitForm(e) {
+    e.preventDefault();
+    const name = document.getElementById('fname').value;
+    const contact = document.getElementById('fcontact').value;
+    const service = document.getElementById('fservice').value;
+    const desc = document.getElementById('fdesc').value;
+    const msg = `*Nouvelle demande — Hexjen Conceptions*\n\n*Nom :* ${name}\n*Contact :* ${contact}\n*Service :* ${service}\n\n*Projet :*\n${desc}`;
+    const waUrl = `https://wa.me/212766237011?text=${encodeURIComponent(msg)}`;
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(() => {
+      window.open(waUrl, '_blank');
+      document.getElementById('contactForm').reset();
+      document.getElementById('submitBtn').disabled = false;
+      setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 4000);
+    }, 500);
+  }
+
+  // MOBILE NAV
+  let mobileOpen = false;
+  function toggleMobileNav() {
+    const links = document.querySelector('.nav-links');
+    mobileOpen = !mobileOpen;
+    if (mobileOpen) {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:69px;left:0;right:0;background:#fff;padding:24px;border-bottom:1px solid #e0e0e0;gap:20px;z-index:99;';
+    } else {
+      links.style.display = 'none';
+    }
+  }
+</script>
+</body>
+</html>
