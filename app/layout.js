@@ -12,7 +12,7 @@ export const metadata = {
     type: 'website',
   },
 }
-export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#ff751f' }
+export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#ff741f' }
 
 export default function RootLayout({ children }) {
   return (

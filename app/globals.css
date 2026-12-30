@@ -1,12 +1,12 @@
 :root {
   /* Charte commune avec Wenna */
-  --orange: #ff751f;
+  --orange: #ff741f;
   --orange-sombre: #cc5e18;
-  --noir: #0a0a0a;
-  --surface: #141414;
+  --noir: #0f0f10;
+  --surface: #17171a;
   --blanc: #fff;
   --gris: #a0a0a0;
-  --trait: #2a2a2a;
+  --trait: #303034;
   --marge: clamp(20px, 5vw, 72px);
   color-scheme: dark;
 }
@@ -61,13 +61,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .demo { align-self: end; background: var(--noir); color: var(--blanc); border-radius: 28px 28px 0 0; padding: 14px 20px 18px; }
-.demo-choix, .devise { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #1e1e1e; }
+.demo-choix, .devise { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #212124; }
 .demo-choix button, .devise button { flex: 1 0 auto; min-height: 44px; border: 0; border-radius: 999px; background: none; font-weight: 600; padding: 0 14px; cursor: pointer; white-space: nowrap; }
 .demo-choix button[aria-pressed='true'], .devise button[aria-pressed='true'] { background: var(--orange); color: var(--noir); }
 .fil { display: flex; flex-direction: column; gap: 9px; min-height: 452px; padding-top: 16px; font-size: 1rem; line-height: 1.42; }
 .fil-titre { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 4px; }
 .msg { max-width: 82%; padding: 10px 15px; border-radius: 18px; }
-.msg.client { align-self: flex-start; background: #1e1e1e; border-bottom-left-radius: 4px; }
+.msg.client { align-self: flex-start; background: #212124; border-bottom-left-radius: 4px; }
 .msg.agent { align-self: flex-end; background: var(--orange); color: var(--noir); border-bottom-right-radius: 4px; }
 .recu { margin-top: auto; padding: 14px 18px; border-radius: 14px; background: var(--blanc); color: var(--noir); }
 .recu span { display: block; font-size: 0.9rem; }
@@ -85,7 +85,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .escalier { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
 .marche { display: flex; flex-direction: column; padding: 32px clamp(20px, 2.4vw, 36px) 36px; min-height: var(--h); }
-.marche.accueil { --h: 650px; background: #1e1e1e; border-radius: 24px 0 0 24px; }
+.marche.accueil { --h: 650px; background: #212124; border-radius: 24px 0 0 24px; }
 .marche.ventes { --h: 765px; background: var(--orange-sombre); color: var(--noir); border-radius: 24px 0 0 0; }
 .marche.operations { --h: 880px; background: var(--orange); color: var(--noir); border-radius: 24px 24px 24px 0; }
 .marche h3 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
