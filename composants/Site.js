@@ -122,7 +122,7 @@ export default function Site() {
           </div>
         </section>
 
-        <section className="bande peche" id="sites">
+        <section className="bande surface" id="sites">
           <div className="titre">
             <h2>Des sites web qui mènent à une conversation</h2>
             {choixDevise}
@@ -140,7 +140,7 @@ export default function Site() {
           ))}
         </section>
 
-        <section className="bande peche" id="methode">
+        <section className="bande surface" id="methode">
           <h2>Votre agent IA, de l’appel à la mise en ligne</h2>
           <ol className="etapes">
             {etapes.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
@@ -166,7 +166,7 @@ export default function Site() {
           </div>
         </section>
 
-        <section className="bande prune" id="contact">
+        <section className="bande surface" id="contact">
           <div className="contact">
             <div>
               <h2>Dites-nous ce que vos clients vous demandent</h2>
