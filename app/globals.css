@@ -86,7 +86,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .escalier { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
 .marche { display: flex; flex-direction: column; padding: 32px clamp(20px, 2.4vw, 36px) 36px; min-height: var(--h); }
 .marche.accueil { --h: 650px; background: #212124; border-radius: 24px 0 0 24px; }
-.marche.ventes { --h: 765px; background: var(--orange-sombre); color: var(--noir); border-radius: 24px 0 0 0; }
+.marche.ventes { --h: 805px; background: var(--orange-sombre); color: var(--noir); border-radius: 24px 0 0 0; }
 .marche.operations { --h: 880px; background: var(--orange); color: var(--noir); border-radius: 24px 24px 24px 0; }
 .marche h3 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
 .marche .prix { margin-top: 24px; line-height: 1.1; }
@@ -109,6 +109,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .offres li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 0.9fr) auto; gap: 12px 32px; align-items: baseline; padding: 24px 0; border-top: 2px solid var(--trait); }
 .offres h3 { font-size: 1.5rem; }
 .offres strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; text-align: right; white-space: nowrap; }
+/* « par mois » passe sous le prix */
+.offres small { display: block; font-size: 1rem; font-weight: 600; letter-spacing: 0; }
 .offres a { font-weight: 700; padding: 10px 0; }
 .groupe { margin-top: 56px; }
 .groupe .groupe-titre { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 20px; }
@@ -183,7 +185,8 @@ footer { display: grid; grid-template-columns: repeat(2, auto); justify-content:
   footer nav { justify-self: start; }
   html { scroll-padding-top: 98px; }
   .demo-choix button, .devise button { padding: 0 8px; font-size: 0.95rem; }
-  .offres h3, .offres strong { font-size: 1.25rem; }
+  .offres li { column-gap: 14px; }
+  .offres h3, .offres strong { font-size: 1.12rem; }
   .demo { margin-inline: calc(var(--marge) * -0.5); padding-inline: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

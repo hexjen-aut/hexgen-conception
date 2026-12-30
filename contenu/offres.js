@@ -27,6 +27,7 @@ export const agents = [
     points: [
       'Réponses 24 h/24 à partir de vos propres informations',
       'Transmission à un humain dès que la question sort du cadre',
+      'Jusqu’à 1 000 réponses par mois sans frais Meta',
     ],
   },
   {
@@ -61,14 +62,16 @@ export const agents = [
   },
 ]
 
-// PRIX PROPOSÉS, à valider : aucun tarif de site web n'existait avant.
+// Prix choisis par Lord Sanemi le 30 décembre 2026, après l'analyse « Concurrence et prix Hexjen ».
+// `des: true` affiche « Dès », `parMois: true` ajoute « par mois ».
+// Boutique : le prix du Gabon est distinct, ce n'est pas une conversion.
 export const sites = [
   {
     id: 'page',
     nom: 'Page unique',
     detail: 'Une page qui présente une offre et amène le visiteur sur votre WhatsApp.',
     delai: '7 jours',
-    prix: { dh: 2500, fcfa: 150000 },
+    prix: { dh: 1900, fcfa: 115000 },
   },
   {
     id: 'vitrine',
@@ -82,7 +85,8 @@ export const sites = [
     nom: 'Boutique en ligne',
     detail: 'Catalogue, panier, commandes et tableau de bord pour gérer vos produits.',
     delai: '30 jours',
-    prix: { dh: 9900, fcfa: 590000 },
+    des: true,
+    prix: { dh: 7900, fcfa: 590000 },
   },
   {
     id: 'application',
@@ -98,8 +102,8 @@ export const services = [
     titre: 'Automatisation',
     offres: [
       { id: 'chatbot', nom: 'Chatbot Instagram ou site web', detail: 'Le même principe que nos agents WhatsApp, là où vos clients vous écrivent déjà.' },
-      { id: 'interne', nom: 'Automatisation interne', detail: 'Devis, factures, relances et emails préparés sans ressaisie.' },
-      { id: 'connexion', nom: 'Connexion entre vos outils', detail: 'Vos logiciels, formulaires et tableaux échangent leurs informations, par API si besoin.' },
+      { id: 'interne', nom: 'Automatisation interne', detail: 'Devis, factures, relances et emails préparés sans ressaisie. Prix de départ pour une automatisation simple, 2 ou 3 outils.', des: true, prix: { dh: 2900, fcfa: 175000 } },
+      { id: 'connexion', nom: 'Connexion entre vos outils', detail: 'Vos logiciels, formulaires et tableaux échangent leurs informations, par API si besoin. Prix de départ pour 2 ou 3 outils.', des: true, prix: { dh: 2900, fcfa: 175000 } },
       {
         id: 'prospection',
         nom: 'Prospection assistée par IA',
@@ -111,9 +115,9 @@ export const services = [
   {
     titre: 'Image et publicité',
     offres: [
-      { id: 'logo', nom: 'Logo et identité visuelle', detail: 'Le logo, les couleurs et les caractères de votre marque, avec leurs règles d’usage.' },
-      { id: 'reseaux', nom: 'Gestion des réseaux sociaux', detail: 'Les publications préparées et mises en ligne sur vos comptes.' },
-      { id: 'publicite', nom: 'Publicité Meta, TikTok ou Google', detail: 'Création et suivi de vos campagnes. Le budget publicitaire reste payé par vous à la plateforme.' },
+      { id: 'logo', nom: 'Logo et identité visuelle', detail: 'Le logo, les couleurs et les caractères de votre marque, avec leurs règles d’usage.', des: true, prix: { dh: 1900, fcfa: 115000 } },
+      { id: 'reseaux', nom: 'Gestion des réseaux sociaux', detail: 'Les publications préparées et mises en ligne sur vos comptes. Prix de départ pour 2 réseaux et 8 publications par mois.', des: true, parMois: true, prix: { dh: 1900, fcfa: 115000 } },
+      { id: 'publicite', nom: 'Publicité Meta, TikTok ou Google', detail: 'Création et suivi de vos campagnes. Le budget publicitaire reste payé par vous à la plateforme.', des: true, parMois: true, prix: { dh: 1500, fcfa: 90000 } },
     ],
   },
 ]

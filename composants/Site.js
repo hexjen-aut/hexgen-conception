@@ -45,7 +45,10 @@ export default function Site({ lienPortfolio = '/portfolio/' }) {
         <li key={s.id}>
           <h3>{s.nom}</h3>
           <p>{s.detail}{s.delai && ` Livré en ${s.delai}.`}</p>
-          <strong>{s.prix ? prix(s.prix) : 'Sur devis'}</strong>
+          <strong>
+            {s.des && 'Dès '}{s.prix ? prix(s.prix) : 'Sur devis'}
+            {s.parMois && <small> par mois</small>}
+          </strong>
           <a href="#contact" onClick={() => setBesoin(s.nom)}>Demander<span className="sr"> : {s.nom}</span></a>
         </li>
       ))}
@@ -134,7 +137,10 @@ export default function Site({ lienPortfolio = '/portfolio/' }) {
         </section>
 
         <section className="bande" id="services">
-          <h2>Nos autres services</h2>
+          <div className="titre">
+            <h2>Nos autres services</h2>
+            {choixDevise}
+          </div>
           {services.map((g) => (
             <div className="groupe" key={g.titre}>
               <h3 className="groupe-titre">{g.titre}</h3>
