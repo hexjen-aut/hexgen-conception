@@ -7,6 +7,11 @@ export const contact = {
   email: 'bandomapoathy@gmail.com',
 }
 
+// Quand le logo est prêt : le mettre dans public/ et écrire son chemin ici,
+// par exemple { src: '/logo.svg', largeur: 160, hauteur: 40 }.
+// Tant que la valeur est null, le nom s'affiche en texte. Ajouter aussi app/icon.svg.
+export const logo = null
+
 export const devises = {
   dh: { nom: 'Maroc, en DH', suffixe: 'DH' },
   fcfa: { nom: 'Gabon, en FCFA', suffixe: 'FCFA' },
@@ -73,7 +78,7 @@ export const sites = [
   {
     id: 'vitrine',
     nom: 'Site vitrine',
-    detail: 'Jusqu’à 5 pages : activité, services, réalisations, contact. Référencement de base compris.',
+    detail: 'Jusqu’à 5 pages : activité, services, réalisations, contact.',
     delai: '14 jours',
     prix: { dh: 4900, fcfa: 290000 },
   },
@@ -84,23 +89,37 @@ export const sites = [
     delai: '30 jours',
     prix: { dh: 9900, fcfa: 590000 },
   },
-]
-export const entretienSite = { dh: 290, fcfa: 17000 }
-
-// Source : « Proposition et bon de commande, pilote prospection » (novembre 2026).
-// Pour ajouter un service : copier un bloc. Sans prix, le site affiche « Sur devis ».
-export const autresServices = [
   {
-    id: 'prospection',
-    nom: 'Prospection assistée par IA',
-    detail:
-      'En 30 jours : 10 entreprises étudiées, les décideurs identifiés, un email personnalisé par entreprise prêt à relire et un tableau de suivi.',
-    prix: { dh: 2500, fcfa: 150000 },
+    id: 'application',
+    nom: 'Application web sur mesure',
+    detail: 'Espace client, réservation ou tableau de bord, conçu pour votre façon de travailler.',
+  },
+]
+
+// Pour ajouter un service : copier un bloc. Sans prix, le site affiche « Sur devis ».
+// Prospection : « Proposition et bon de commande, pilote prospection » (novembre 2026).
+export const services = [
+  {
+    titre: 'Automatisation',
+    offres: [
+      { id: 'chatbot', nom: 'Chatbot Instagram ou site web', detail: 'Le même principe que nos agents WhatsApp, là où vos clients vous écrivent déjà.' },
+      { id: 'interne', nom: 'Automatisation interne', detail: 'Devis, factures, relances et emails préparés sans ressaisie.' },
+      { id: 'connexion', nom: 'Connexion entre vos outils', detail: 'Vos logiciels, formulaires et tableaux échangent leurs informations, par API si besoin.' },
+      {
+        id: 'prospection',
+        nom: 'Prospection assistée par IA',
+        detail: 'En 30 jours : 10 entreprises étudiées, les décideurs identifiés, un email personnalisé par entreprise prêt à relire et un tableau de suivi.',
+        prix: { dh: 2500, fcfa: 150000 },
+      },
+    ],
   },
   {
-    id: 'automatisation',
-    nom: 'Automatisation sur mesure',
-    detail: 'Relier vos outils entre eux : caisse, logiciel de gestion, formulaires, tableaux, WhatsApp.',
+    titre: 'Image et publicité',
+    offres: [
+      { id: 'logo', nom: 'Logo et identité visuelle', detail: 'Le logo, les couleurs et les caractères de votre marque, avec leurs règles d’usage.' },
+      { id: 'reseaux', nom: 'Gestion des réseaux sociaux', detail: 'Les publications préparées et mises en ligne sur vos comptes.' },
+      { id: 'publicite', nom: 'Publicité Meta, TikTok ou Google', detail: 'Création et suivi de vos campagnes. Le budget publicitaire reste payé par vous à la plateforme.' },
+    ],
   },
 ]
 
@@ -114,7 +133,7 @@ export const inclus = [
 export const nonInclus = [
   'Les messages facturés par Meta : au-delà de 1 000 réponses par mois et par numéro, et tous les messages marketing',
   'Le raccordement à un logiciel métier, sur devis',
-  'La création de visuels, de contenus ou de campagnes',
+  'La création de visuels, de contenus ou de campagnes, proposée séparément',
   'La darija et l’arabe, disponibles en option',
 ]
 
@@ -130,5 +149,4 @@ export const questions = [
   ['Est-ce que je garde mon numéro WhatsApp ?', 'Oui, l’agent travaille sur un numéro WhatsApp Business à votre nom. La vérification se fait auprès de Meta avec votre entreprise, et nous vous accompagnons.'],
   ['Pourquoi Meta peut-il me facturer des messages ?', 'Depuis octobre 2026, Meta offre 1 000 réponses par mois et par numéro, puis facture chaque message. Les petits volumes restent dans la partie gratuite. Nous estimons le vôtre pendant l’appel.'],
   ['Puis-je changer d’agent plus tard ?', 'Oui. Chaque niveau reprend le précédent, vous montez sans tout refaire.'],
-  ['À quoi sert l’entretien d’un site ?', 'Il couvre l’hébergement, les mises à jour techniques et les petites corrections de texte ou d’image.'],
 ]

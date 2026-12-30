@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react'
 import Demo from './Demo'
 import {
-  agents, autresServices, contact, devises, entretienSite, etapes,
-  inclus, moisEngagement, nonInclus, questions, sites,
+  agents, contact, devises, etapes, inclus, logo,
+  moisEngagement, nonInclus, questions, services, sites,
 } from '../contenu/offres'
 
 const nombre = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
@@ -38,15 +38,30 @@ export default function Site() {
     </div>
   )
 
+  const offres = (liste) => (
+    <ul className="offres">
+      {liste.map((s) => (
+        <li key={s.id}>
+          <h3>{s.nom}</h3>
+          <p>{s.detail}{s.delai && ` Livré en ${s.delai}.`}</p>
+          <strong>{s.prix ? prix(s.prix) : 'Sur devis'}</strong>
+          <a href="#contact" onClick={() => setBesoin(s.nom)}>Demander<span className="sr"> : {s.nom}</span></a>
+        </li>
+      ))}
+    </ul>
+  )
+
   return (
     <>
       <a className="evitement" href="#contenu">Aller au contenu</a>
       <header className="entete">
-        <a className="marque" href="#haut">Hexjen Conceptions</a>
+        <a className="marque" href="#haut">
+          {logo ? <img src={logo.src} width={logo.largeur} height={logo.hauteur} alt="Hexjen Conceptions" /> : 'Hexjen Conceptions'}
+        </a>
         <nav aria-label="Navigation principale">
           <a href="#agents">Agents IA</a>
           <a href="#sites">Sites web</a>
-          <a href="#methode">Méthode</a>
+          <a href="#services">Services</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -55,7 +70,7 @@ export default function Site() {
         <section className="hero" id="haut">
           <div className="hero-texte">
             <h1>Vos clients écrivent à toute heure. Nous construisons ce qui leur répond.</h1>
-            <p>Agents IA sur WhatsApp et sites web pour les PME du Maroc et du Gabon. Les prix sont affichés.</p>
+            <p>Agents IA sur WhatsApp, sites web, automatisation et image de marque pour les PME du Maroc et du Gabon.</p>
             <div className="actions">
               <a className="bouton plein" href={lienWhatsApp('Bonjour Hexjen, je voudrais réserver un appel de 20 minutes.')}>Réserver un appel de 20 minutes</a>
               <a className="bouton trait" href="#agents">Voir les prix</a>
@@ -112,33 +127,21 @@ export default function Site() {
             <h2>Des sites web qui mènent à une conversation</h2>
             {choixDevise}
           </div>
-          <ul className="offres">
-            {sites.map((s) => (
-              <li key={s.id}>
-                <h3>{s.nom}</h3>
-                <p>{s.detail} Livré en {s.delai}.</p>
-                <strong>{prix(s.prix)}</strong>
-                <a href="#contact" onClick={() => setBesoin(s.nom)}>Demander<span className="sr"> : {s.nom}</span></a>
-              </li>
-            ))}
-          </ul>
-          <p className="entretien">Entretien et hébergement : {prix(entretienSite)} par mois.</p>
-
-          <h2 className="second">Aussi chez Hexjen</h2>
-          <ul className="offres">
-            {autresServices.map((s) => (
-              <li key={s.id}>
-                <h3>{s.nom}</h3>
-                <p>{s.detail}</p>
-                <strong>{s.prix ? prix(s.prix) : 'Sur devis'}</strong>
-                <a href="#contact" onClick={() => setBesoin(s.nom)}>Demander<span className="sr"> : {s.nom}</span></a>
-              </li>
-            ))}
-          </ul>
+          {offres(sites)}
         </section>
 
-        <section className="bande" id="methode">
-          <h2>De l’appel à la mise en ligne</h2>
+        <section className="bande" id="services">
+          <h2>Nos autres services</h2>
+          {services.map((g) => (
+            <div className="groupe" key={g.titre}>
+              <h3 className="groupe-titre">{g.titre}</h3>
+              {offres(g.offres)}
+            </div>
+          ))}
+        </section>
+
+        <section className="bande peche" id="methode">
+          <h2>Votre agent IA, de l’appel à la mise en ligne</h2>
           <ol className="etapes">
             {etapes.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
           </ol>
@@ -180,7 +183,7 @@ export default function Site() {
               <select id="besoin" value={besoin} onChange={(e) => setBesoin(e.target.value)}>
                 <option value="">Je ne sais pas encore</option>
                 {agents.map((a) => <option key={a.id}>{`Agent ${a.nom}`}</option>)}
-                {[...sites, ...autresServices].map((s) => <option key={s.id}>{s.nom}</option>)}
+                {[...sites, ...services.flatMap((g) => g.offres)].map((s) => <option key={s.id}>{s.nom}</option>)}
               </select>
               <label htmlFor="message">Votre activité et votre besoin</label>
               <textarea id="message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} />

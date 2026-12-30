@@ -110,8 +110,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .offres h3 { font-size: 1.5rem; }
 .offres strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; text-align: right; white-space: nowrap; }
 .offres a { font-weight: 700; padding: 10px 0; }
-.entretien { border-top: 2px solid var(--prune); padding-top: 20px; font-weight: 600; }
-.second { margin: 80px 0 32px; }
+.groupe { margin-top: 56px; }
+.groupe .groupe-titre { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 20px; }
+.marque img { display: block; height: 40px; width: auto; }
 
 .etapes { counter-reset: e; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
 .etapes li { counter-increment: e; }
