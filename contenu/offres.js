@@ -7,11 +7,6 @@ export const contact = {
   email: 'bandomapoathy@gmail.com',
 }
 
-// Quand le logo est prêt : le mettre dans public/ et écrire son chemin ici,
-// par exemple { src: '/logo.svg', largeur: 160, hauteur: 40 }.
-// Tant que la valeur est null, le nom s'affiche en texte. Ajouter aussi app/icon.svg.
-export const logo = null
-
 export const devises = {
   dh: { nom: 'Maroc, en DH', suffixe: 'DH' },
   fcfa: { nom: 'Gabon, en FCFA', suffixe: 'FCFA' },

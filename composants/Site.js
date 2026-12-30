@@ -2,14 +2,15 @@
 import { useEffect, useState } from 'react'
 import Demo from './Demo'
 import {
-  agents, contact, devises, etapes, inclus, logo,
+  agents, contact, devises, etapes, inclus,
   moisEngagement, nonInclus, questions, services, sites,
 } from '../contenu/offres'
+import { atouts, photoFondateur, projets } from '../contenu/projets'
 
 const nombre = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0')
 const lienWhatsApp = (texte) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(texte)}`
 
-export default function Site() {
+export default function Site({ lienPortfolio = '/portfolio/' }) {
   const [devise, setDevise] = useState('dh')
   const [demo, setDemo] = useState('accueil')
   const [besoin, setBesoin] = useState('')
@@ -56,12 +57,14 @@ export default function Site() {
       <a className="evitement" href="#contenu">Aller au contenu</a>
       <header className="entete">
         <a className="marque" href="#haut">
-          {logo ? <img src={logo.src} width={logo.largeur} height={logo.hauteur} alt="Hexjen Conceptions" /> : 'Hexjen Conceptions'}
+          <img src="/logo-noir.svg" width="242" height="40" alt="Hexjen Conceptions" />
         </a>
         <nav aria-label="Navigation principale">
           <a href="#agents">Agents IA</a>
           <a href="#sites">Sites web</a>
           <a href="#services">Services</a>
+          <a className="large" href="#realisations">Réalisations</a>
+          <a className="large" href="#apropos">À propos</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -147,6 +150,43 @@ export default function Site() {
           </ol>
         </section>
 
+        <section className="bande" id="realisations">
+          <div className="titre">
+            <h2>Ce que nous avons déjà construit</h2>
+            <p>Une marketplace, un restaurant et une école, entre Casablanca et Libreville.</p>
+          </div>
+          <div className="projets">
+            {projets.map((p) => (
+              <article key={p.id}>
+                <img src={p.capture} width="1372" height="857" loading="lazy" alt={`Page d’accueil de ${p.nom}`} />
+                <div>
+                  <h3>{p.nom}</h3>
+                  <p className="etat">{p.etat}{p.lieu && `, ${p.lieu}`}</p>
+                  <p>{p.resume}</p>
+                  <a href={p.lien}>{p.texteLien}{p.texteLien === 'Voir le site' && <span className="sr"> {p.nom}</span>}</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="bande surface" id="apropos">
+          <div className={photoFondateur ? 'apropos avec-photo' : 'apropos'}>
+            {photoFondateur && <img src={photoFondateur} alt="Lord Sanemi, fondateur de Hexjen Conceptions" />}
+            <div>
+              <h2>Le fondateur construit lui-même votre projet</h2>
+              <p className="chapo">Lord Sanemi est né à Tchibanga, au Gabon, et vit à Casablanca. Développeur web, il a fondé Hexjen Conceptions pour les PME de ces deux pays.</p>
+              <p>Il a créé WennaShop, où il gère à la fois le code, les vendeurs, les paiements et les messages des clients. Il connaît donc les questions que vous vous posez : comment être payé, comment livrer, qui répond quand la boutique est fermée.</p>
+            </div>
+            <div>
+              <ul className="atouts">
+                {atouts.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
+              </ul>
+              <a className="bouton accent" href={lienPortfolio}>Voir son portfolio</a>
+            </div>
+          </div>
+        </section>
+
         <section className="bande orange">
           <div className="preuve">
             <h2>Nous utilisons ce que nous vendons</h2>
@@ -194,6 +234,11 @@ export default function Site() {
       </main>
 
       <footer>
+        <img src="/logo-couleur.svg" width="242" height="40" alt="Hexjen Conceptions" />
+        <nav aria-label="Pied de page">
+          <a href="#realisations">Réalisations</a>
+          <a href="#apropos">À propos</a>
+        </nav>
         <p>Hexjen Conceptions, Casablanca, Maroc</p>
         <p>Ce site n’enregistre aucune donnée : vos messages passent par WhatsApp.</p>
       </footer>

@@ -1,0 +1,43 @@
+/* Charte du portfolio : la palette Hexjen à l'envers, le blanc domine. */
+.pf { background: var(--blanc); color: var(--noir); color-scheme: light; }
+.pf section { padding: clamp(56px, 7.8vw, 100px) var(--marge); }
+.pf h2 { font-size: clamp(2rem, 3.75vw, 3rem); }
+.pf-entete { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 var(--marge); border-bottom: 2px solid var(--noir); font-weight: 600; font-size: 1rem; }
+.pf-entete nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
+.pf-entete a { text-decoration: none; padding: 14px 0; }
+.pf-entete a:hover { text-decoration: underline; }
+.pf .pf-accueil { padding-top: clamp(24px, 3vw, 40px); }
+.pf .nom { font-size: min(15.4vw, 222px); line-height: 0.9; letter-spacing: -0.055em; white-space: nowrap; margin-left: -0.03em; }
+.pf-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); }
+.pf-accueil .pf-deux { margin-top: clamp(36px, 5vw, 72px); }
+.pf-phrase { font-size: clamp(1.5rem, 2.66vw, 2.125rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; }
+.pf-portrait { grid-column: 2; grid-row: 1 / 3; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: var(--orange); }
+.pf-intro p { max-width: 44ch; margin-bottom: 26px; }
+.pf-projets { background: var(--noir); color: var(--blanc); }
+.pf article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); padding: 56px 0; border-top: 1px solid var(--trait); align-items: start; }
+.pf-projets h2 { margin-bottom: 56px; }
+.pf article:last-child { padding-bottom: 0; }
+.pf article img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.pf article h3 { font-size: clamp(1.7rem, 3.75vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.06; }
+.etat { color: var(--orange); font-weight: 600; }
+.pf article .etat { margin-top: 8px; }
+.pf dl { margin: 20px 0 26px; }
+.pf dt { color: var(--gris); font-size: 0.95rem; margin-top: 14px; }
+.pf-cours ul { margin-top: 32px; border-bottom: 2px solid; }
+.pf-cours li { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 32px; padding: 20px 0; border-top: 2px solid; align-items: baseline; }
+.pf-cours p:last-child { font-weight: 600; }
+.pf-parcours { background: #f1f1f1; }
+.pf-parcours p + p { margin-top: 18px; }
+.pf-grand { font-size: 1.3rem; font-weight: 500; line-height: 1.45; }
+.pf-parler { background: var(--orange); }
+.pf .pf-parler h2 { font-size: clamp(2.7rem, 8.6vw, 6.875rem); line-height: 0.96; letter-spacing: -0.05em; max-width: 13ch; }
+.pf-parler div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 40px; font-weight: 600; font-size: 1.1rem; }
+.pf-parler div a:not(.bouton) { padding: 10px 0; }
+.pf footer { background: var(--noir); align-items: center; border: 0; }
+@media (max-width: 760px) {
+  .pf-deux, .pf article { grid-template-columns: minmax(0, 1fr); }
+  .pf-portrait { grid-column: 1; grid-row: auto; }
+  .pf article { padding: 36px 0; }
+  .pf-cours li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) { .pf-entete { font-size: 0.92rem; gap: 12px; } }
